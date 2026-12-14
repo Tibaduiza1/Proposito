@@ -61,8 +61,8 @@ body{
   background-image:
     repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
     repeating-linear-gradient(-45deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px);
-  font-family:var(--sans);font-size:clamp(16.5px,.45vw + 15.5px,18.5px);
-  line-height:1.68;-webkit-font-smoothing:antialiased;
+  font-family:var(--serif);font-size:clamp(17.5px,.45vw + 16.5px,20px);
+  line-height:1.62;-webkit-font-smoothing:antialiased;
 }
 .env{max-width:800px;margin:0 auto;padding:0 20px}
 p{margin:0 0 1em}
@@ -73,8 +73,12 @@ h2{font-size:clamp(1.5rem,3.6vw,2.2rem);margin-bottom:.55em}
 h3{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin:0 0 .2em;color:var(--crema)}
 .dorado{color:var(--oro);font-style:italic;font-weight:700}
 
-.ojo{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--oro-suave);margin:0 0 1.3em}
+/* rótulo de sección: cursiva con una línea, como los textos de la portada */
+.ojo{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--oro-suave);margin:0 0 .9em;
+  display:flex;align-items:center;gap:14px}
+.ojo::after{content:"";height:1px;width:48px;background:var(--linea)}
+.centro .ojo{justify-content:center}
+.centro .ojo::before{content:"";height:1px;width:48px;background:var(--linea)}
 
 /* ∞ entre dos líneas, como en la portada */
 .infinito{display:flex;align-items:center;gap:12px;color:var(--oro-suave);font-family:var(--serif);font-size:18px;line-height:1;margin:0 0 24px}
@@ -119,10 +123,12 @@ a:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .hero{padding:clamp(46px,8vh,92px) 0 clamp(42px,6vh,74px);
   background:radial-gradient(ellipse 80% 70% at 50% 25%,rgba(70,38,16,.38) 0%,transparent 70%)}
 .hero-fila{display:flex;flex-direction:column;align-items:center;text-align:center;gap:38px}
-.hero .infinito{justify-content:center}
+.hero .infinito,.hero .ojo{justify-content:center}
+.hero .ojo::before{content:"";height:1px;width:48px;background:var(--linea)}
 @media(min-width:860px){
   .hero-fila{flex-direction:row;text-align:left;align-items:center;gap:60px}
-  .hero .infinito{justify-content:flex-start}
+  .hero .infinito,.hero .ojo{justify-content:flex-start}
+  .hero .ojo::before{display:none}
 }
 .hero .sub{font-family:var(--serif);font-size:clamp(1.08rem,2.3vw,1.3rem);
   color:var(--gris);max-width:36ch;margin:1.1em 0 1.9em}
@@ -144,14 +150,24 @@ a:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .remate{font-family:var(--serif);font-style:italic;color:var(--oro);
   font-size:clamp(1.12rem,2.6vw,1.45rem);line-height:1.35;max-width:36ch}
 
-.dones{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:26px}
-@media(min-width:700px){.dones{grid-template-columns:1fr 1fr;gap:30px 46px}}
-.dones li{display:grid;grid-template-columns:22px 1fr;gap:12px}
-.dones .m{color:var(--oro-suave);font-family:var(--serif);line-height:1.6}
-.dones p{margin:0;color:var(--gris);font-size:.95rem;line-height:1.55}
+/* los refugios: tres respuestas tachadas */
+.refugios{list-style:none;padding:0;margin:1.4em 0 0;display:grid;gap:.5em}
+.refugios li{font-style:italic;font-size:clamp(1.12rem,2.4vw,1.35rem);color:var(--gris);line-height:1.35;
+  text-decoration:line-through;text-decoration-color:rgba(213,161,60,.7);text-decoration-thickness:1px}
+
+/* lo que hay dentro: una lista con filetes, como un índice */
+.dones{list-style:none;padding:0;margin:30px 0 0;counter-reset:d;border-bottom:1px solid var(--linea-suave)}
+.dones li{counter-increment:d;display:grid;grid-template-columns:2.6rem 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--linea-suave)}
+.dones li::before{content:counter(d,decimal-leading-zero);grid-row:span 2;color:var(--oro);font-style:italic;font-size:1.05rem;line-height:1.5}
+@media(min-width:700px){.dones li{grid-template-columns:2.6rem minmax(0,15rem) 1fr;gap:0 26px;align-items:baseline}.dones li::before{grid-row:auto}}
+.dones .m{display:none}
+.dones li>div{display:contents}
+.dones h3{font-size:1.18rem;margin:0}
+.dones p{margin:0;color:var(--gris);font-size:.98rem;line-height:1.5}
 
 .autor{display:grid;gap:26px;justify-items:center;text-align:center}
 @media(min-width:700px){.autor{grid-template-columns:128px 1fr;gap:38px;align-items:start;justify-items:start;text-align:left}}
+@media(max-width:699px){.autor .ojo{justify-content:center}.autor .ojo::before{content:"";height:1px;width:48px;background:var(--linea)}}
 .retrato{width:128px;height:128px;border-radius:50%;overflow:hidden;
   border:1px solid var(--linea);box-shadow:0 0 0 6px rgba(213,161,60,.04)}
 .retrato img{width:100%;height:100%;object-fit:cover}
@@ -166,7 +182,7 @@ a:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
 .edicion:hover{transform:translateY(-3px);background-color:rgba(213,161,60,.06)}
 .edicion-tit{font-family:var(--serif);font-weight:600;color:var(--crema);font-size:1.08rem}
 .edicion-sub{font-size:.82rem;color:var(--gris)}
-.edicion-ir{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-top:.8em}
+.edicion-ir{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--oro);margin-top:.7em}
 .edicion--pronto{cursor:default;opacity:.5}
 .edicion--pronto:hover{transform:none;background-color:transparent}
 .edicion--pronto .edicion-ir{display:none}
@@ -232,7 +248,12 @@ footer{padding:28px 0 96px;text-align:center;font-size:.78rem;color:var(--gris)}
     <p class="ojo">Por qué nos pasa</p>
     <h2>Es una fractura de época.</h2>
     <p>El avance de los últimos siglos rompió el vínculo entre las fuentes históricas del sentido y lo que hoy sabemos que es cierto. Eso nos dejó a la deriva dentro de un sistema que solo exige producir.</p>
-    <p>Frente a ese vacío, las respuestas se multiplicaron en refugios estériles: la fe convertida en mercancía, el consumo masivo de autoayuda superficial, o el escepticismo que reduce todo a un debate abstracto y lejano.</p>
+    <p>Frente a ese vacío, las respuestas se multiplicaron en refugios estériles:</p>
+    <ul class="refugios">
+      <li>la fe convertida en mercancía,</li>
+      <li>el consumo masivo de autoayuda superficial,</li>
+      <li>o el escepticismo que reduce todo a un debate abstracto y lejano.</li>
+    </ul>
     <p class="remate" style="margin-top:1.7em">Ninguno de los tres responde para qué vives. Solo aplazan la pregunta.</p>
   </div>
 </section>
